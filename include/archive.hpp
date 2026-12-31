@@ -949,8 +949,8 @@ private:
         Bytes memory;
         std::unique_ptr<std::FILE, detail::Free> file; // none: into memory
         bool tar = false;
-        std::int64_t firstTime = std::numeric_limits<std::int64_t>::min(); // what comes back as it was
-        std::int64_t lastTime = std::numeric_limits<std::int64_t>::max();
+        std::int64_t firstTime = (std::numeric_limits<std::int64_t>::min)(); // what comes back as it was
+        std::int64_t lastTime = (std::numeric_limits<std::int64_t>::max)();
         int error = 0; // the errno of the first failed write; nothing is written after it
         detail::Archive a; // last: freeing it can still write
     };
