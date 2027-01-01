@@ -193,7 +193,7 @@ The test compares the wrapper with raw C, mostly on bad data: 53608 reads, in wh
 <summary><b>Build and test</b></summary>
 <br>
 
-You need CMake 3.24 or newer and a compiler with C++17 or newer. With FetchContent (git, the release tags in `CMakeLists.txt`), CMake downloads libarchive, zlib v1.3.2 and xz v5.8.5 and builds static libraries from them, without tools and tests. All other options of libarchive are off, so nothing from the system gets into it by accident. It also downloads two headers that replace missing types in C++17: [tl::expected](https://github.com/TartanLlama/expected) v1.3.1 and [span-lite](https://github.com/martinmoene/span-lite) v0.11.0. C++23 does not use them.
+You need CMake 3.24 or newer and a compiler with C++17 or newer. With FetchContent (git, the release tags in `CMakeLists.txt`), CMake downloads libarchive, zlib v1.4 and xz v5.8.5 and builds static libraries from them, without tools and tests. All other options of libarchive are off, so nothing from the system gets into it by accident. It also downloads two headers that replace missing types in C++17: [tl::expected](https://github.com/TartanLlama/expected) v1.3.1 and [span-lite](https://github.com/martinmoene/span-lite) v0.11.0. C++23 does not use them.
 
 ```powershell
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64

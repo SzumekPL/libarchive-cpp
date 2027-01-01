@@ -13,7 +13,7 @@ FetchContent_Declare(libarchive
 # What libarchive needs for zip, gzip and 7z (zlib), xz and 7z (liblzma). The same versions as in zlib-cpp and liblzma-cpp.
 FetchContent_Declare(zlib
     GIT_REPOSITORY https://github.com/madler/zlib.git
-    GIT_TAG        v1.3.2
+    GIT_TAG        v1.4
     GIT_SHALLOW    TRUE
     SOURCE_SUBDIR  none)
 # Never v5.6.0 or v5.6.1: those releases carry a backdoor (CVE-2024-3094).
@@ -107,6 +107,7 @@ install(FILES ${libarchive_SOURCE_DIR}/libarchive/archive.h ${libarchive_SOURCE_
         DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/archive_cpp)
 install(FILES ${tl_expected_SOURCE_DIR}/include/tl/expected.hpp DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/archive_cpp/tl)
 install(FILES ${span_lite_SOURCE_DIR}/include/nonstd/span.hpp DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/archive_cpp/nonstd)
+set_target_properties(zlibstatic PROPERTIES PUBLIC_HEADER "") # zlib asks to install its headers next to a system zlib.h
 install(TARGETS archive_cpp archive_static zlibstatic liblzma EXPORT archive_cpp-targets
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}/archive_cpp)
 install(EXPORT archive_cpp-targets NAMESPACE archive_cpp:: DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/archive_cpp)
